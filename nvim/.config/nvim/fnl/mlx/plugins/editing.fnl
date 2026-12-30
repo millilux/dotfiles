@@ -33,7 +33,9 @@
                                      :python [:ruff_fix
                                               :ruff_organize_imports
                                               :ruff_format]
-                                     :sh [:shfmt]}}}
+                                     :sh [:shfmt]
+                                     :terraform [:terraform_fmt]
+                                     :terraform-vars [:terraform_fmt]}}}
           {1 :MagicDuck/grug-far.nvim
            :opts {:showCompactInputs false :helpLine {:enabled false}}}
           ; {1 :Pocco81/auto-save.nvim}
