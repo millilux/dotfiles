@@ -1,0 +1,30 @@
+#!/bin/bash
+# Raises or lowers the status-bar attention flag for a pane's window; tmux.conf
+# recolours that window's glyph, and its session's, while the flag is up.
+# Flags are written as '' rather than unset because #{@name} falls back
+# pane -> window -> session -> global, and an unset window would inherit.
+
+set -u
+
+usage() { printf 'usage: %s mark|clear [pane]\n' "${0##*/}" >&2; exit 64; }
+
+case ${1:-} in
+  mark)  flag=1 ;;
+  clear) flag= ;;
+  *)     usage ;;
+esac
+
+pane=${2:-${TMUX_PANE:-}}
+[ -n "$pane" ] || usage
+
+tmux set-option -w -t "$pane" @attn_window "$flag"
+
+# A session is flagged only while one of its windows is, so rederive the whole
+# list every time. The | delimiters stop one name matching inside another.
+tmux set-option -g @attn_sessions \
+  "$(tmux list-windows -a -F '|#{session_name}|' -f '#{@attn_window}' | sort -u | tr -d '\n')"
+
+# Setting an option doesn't dirty the status line, so ask each client to redraw.
+tmux list-clients -F '#{client_name}' | while read -r client; do
+  tmux refresh-client -S -t "$client"
+done
