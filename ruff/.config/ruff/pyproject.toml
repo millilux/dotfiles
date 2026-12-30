@@ -53,4 +53,4 @@ known-third-party = [
 ]
 
 [tool.mypy]
-enable_error_code = ["unused-awaitable", "redundant-self", "exhaustive-match", "ignore-without-code"]
+enable_error_code = ["unused-awaitable", "redundant-self", "exhaustive-match", "ignore-without-code", "mutable-override"]
